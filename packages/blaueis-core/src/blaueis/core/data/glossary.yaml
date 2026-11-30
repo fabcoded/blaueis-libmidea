@@ -2239,32 +2239,48 @@ fields:
             - 7
           direction: response
           section: §4.1
-      note: 'Enable flag only — setting this to true via 0x40 SET is necessary but
+      note: 'Flag in the 0x40 SET. On the tested unit the flag alone does not make the
 
-        NOT sufficient. The AC only activates Follow Me when it also receives a
+        0xC0 report Follow Me: the direct reply to a SET with the flag still has
 
-        temperature reading via 0x41 optCommand=0x01 (body[5] = T*2+50, §3.1.4.6).
+        follow_me=false, and it turns true only in a reply to a 0x41
 
-        Live-tested 2026-04-10: the 0x40 SET with follow_me=true returned
+        optCommand=0x01 temperature frame (body[5] = T*2+50, §3.1.4.6). Live test
 
-        follow_me=false in its C0 response; only after sending the 0x41
+        2026-04-10 on the Wi-Fi UART: the 0x40 SET with follow_me=true returned
 
-        optCommand=0x01 frame with body[5]=0x5C (21°C) did the C0 response
+        follow_me=false in its C0 response; after the 0x41 frame with body[5]=0x5C
 
-        show follow_me=true AND indoor_temperature=21.0°C (replacing the
+        (21°C) the C0 response showed follow_me=true and indoor_temperature=21.0°C
 
-        real sensor reading of 26°C). The temperature must be re-sent
+        (real sensor 26°C). Whether the temperature frame without the flag
 
-        periodically (wall controller sends every ~60s) or the AC reverts
+        activates Follow Me was not tested on this unit. A SET that changes the
 
-        to its built-in sensor. See §3.1.4.7 for the three body-sensing
+        operating mode is answered with follow_me=false even with the flag set,
 
-        feature types.
+        until the next temperature frame (R/T Session 7, 9 of 9; Wi-Fi UART
+
+        Session 1, one case). A SET with the flag cleared ends Follow Me within
+
+        about 1 s (5 of 6 cases). The wall controller adapter sends the
+
+        temperature frame as a pair after its SETs and after each periodic
+
+        controller report (about every 3 min), not at a fixed short interval; the
+
+        unit kept the value across a gap of 143 s. How long it holds the value
+
+        without any refresh was not measured. Evidence: blaueis-hvacshark
+
+        analysis_follow_me_serial.md §3.5, §4.4, §4.5. See §3.1.4.7 for the three
+
+        body-sensing feature types.
 
         '
       confidence: confirmed
       sources:
-      - Sessions 3-8
+      - Sessions 1, 3-12
       - live test 2026-04-10 (gateway round-trip confirmed activation sequence)
     frost_protection:
       description: Frost protection mode (8°C auxiliary heat). Maintains minimum temperature to prevent pipe freezing.

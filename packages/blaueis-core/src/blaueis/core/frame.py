@@ -347,7 +347,8 @@ def build_follow_me_frame(
     """CMD 0x41 optCommand=0x01 — Send Follow Me temperature.
 
     The AC uses this value instead of its built-in thermistor.
-    Must be re-sent periodically or the AC reverts (~60s timeout).
+    Must be re-sent periodically or the AC reverts to its own sensor; the
+    hold time was not measured (a gap of 143 s was bridged in captures).
     Encoding: body[5] = T*2+50. Clamps to [0.0, 50.0]°C.
     """
     celsius = max(0.0, min(50.0, float(celsius)))

@@ -14,6 +14,15 @@ allowed in any 0.x release ([`docs/versioning.md`](docs/versioning.md)).
   `temp_follow_me` encoding now note that, with Follow Me active, the C0
   readback is a whole degree while the unit regulates on the half-degree
   value sent in 0x41.
+- **Glossary: Follow Me activation and timing.** The `follow_me` note no
+  longer states that the 0x40 flag is required or that the temperature is
+  re-sent every ~60 s. It now records what the captures show: the 0xC0
+  reports Follow Me only in a reply to a temperature frame, a mode change
+  clears the reported bit until the next temperature frame, a SET with the
+  flag cleared ends Follow Me within about a second, and the temperature
+  frame is sent after SETs and periodic controller reports rather than at a
+  fixed short interval. The `build_follow_me_frame` docstring drops the
+  unmeasured "~60s timeout".
 
 ## [0.1.0]
 
