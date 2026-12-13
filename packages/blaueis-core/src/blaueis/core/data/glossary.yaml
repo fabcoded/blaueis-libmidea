@@ -265,6 +265,13 @@ encodings:
     byte_count: 2
     byte_order: le
     note: Generic 16-bit little-endian unsigned integer. Dispatch in apply_encoding via byte_order metadata.
+  uint16_le_half_hours:
+    formula: (body[o] | (body[o+1] << 8)) * 0.5
+    unit: h
+    scale: 0.5
+    byte_count: 2
+    byte_order: le
+    note: 16-bit little-endian unsigned counter in 30-minute (0.5 h) ticks, scaled to hours. Used by indoor_fan_runtime (C1 Group 5 body[6..7]).
   uint16_be:
     formula: (body[o] << 8) | body[o+1]
     unit: ''
@@ -7308,17 +7315,17 @@ fields:
         share a frame, an encoding and the same correction.
       confidence: consistent
     indoor_fan_runtime:
-      description: Indoor fan total runtime (LE 16-bit minutes — body[6] low byte, body[7] high byte).
+      description: Indoor fan total runtime in hours (LE 16-bit counter in 30-minute / 0.5 h ticks — body[6] low byte, body[7] high byte).
       field_class: sensor
       feature_available: readable
-      data_type: uint16
+      data_type: float
       device_context: indoor_unit
-      unit: min
+      unit: h
       ha:
         device_class: duration
         state_class: total_increasing
-        unit_of_measurement: min
-        suggested_display_precision: 0
+        unit_of_measurement: h
+        suggested_display_precision: 1
         entity_category: diagnostic
       alt_names:
         rev31: indoorFanRuntime
@@ -7331,10 +7338,10 @@ fields:
             bits:
             - 7
             - 0
-            encoding: uint16_le
+            encoding: uint16_le_half_hours
           direction: response
           section: §4.2.5
-      note: 'LE 16-bit. S15 run2: body[6..7]=EA 1B → 0x1BEA = 7146 minutes (~119 hours).'
+      note: 'LE 16-bit in 30-minute (0.5 h) ticks. S15 run2: body[6..7]=EA 1B → 0x1BEA = 7146 ticks = 3573.0 hours (consistent with compressor_cumul_hours = 1915 h). Live-verified over 90 min on three Midea All Easy Blue units (+3 ticks in 90 min while running).'
       confidence: confirmed
       sources:
       - own probe 2026-04-10 Session 15
