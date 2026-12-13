@@ -227,7 +227,11 @@ def apply_encoding(raw, enc_name: str, encodings: dict, body: bytes | None = Non
         # matching, no formula evaluation.
         byte_order = enc.get("byte_order")
         if byte_order in ("le", "be"):
-            return _read_uint(body, offset, enc_byte_count, byte_order)
+            val = _read_uint(body, offset, enc_byte_count, byte_order)
+            scale = enc.get("scale")
+            if scale is not None:
+                return val * scale
+            return val
         return float(raw)
 
     enc_offset = enc.get("offset")

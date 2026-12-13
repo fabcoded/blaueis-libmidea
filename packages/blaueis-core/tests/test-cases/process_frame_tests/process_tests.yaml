@@ -424,13 +424,13 @@ tests:
       value: 0
 
   # ── Session 15 probe: C1 Group 5 multi-byte fields (LE16) ─────
-  - name: "G5: indoor_fan_runtime=7146 (LE16 from body[6..7]=EA 1B)"
+  - name: "G5: indoor_fan_runtime=3573.0 h (LE16 × 0.5 h from body[6..7]=EA 1B)"
     action: frame_no_b5
     source: "../session15_probe/c1g5_frames.yaml"
     index: 0
     check_field: indoor_fan_runtime
     assert:
-      value: 7146
+      value: 3573.0
 
   - name: "G5: defrost_status=0 (none)"
     action: frame_no_b5

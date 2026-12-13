@@ -24,7 +24,7 @@ implementation against a standard library that has been used by every
 Python program for over a decade.
 
 Probe-anchored field tests use real Session 15 capture bytes:
-- Group 5 body[6..7] = EA 1B → indoor_fan_runtime = 7146 minutes
+- Group 5 body[6..7] = EA 1B → indoor_fan_runtime = 3573.0 hours (7146 × 0.5 h)
 - Group 5 body[14..15] = 7B 07 → compressor_cumul_hours = 1915 hours
 - Group 6 body[15..16] = 00 00 → torque_compensation_angle = 0
 - Group 0 body[4..5] / [9..10] / [14..15] = all zero → days = 0
@@ -134,7 +134,7 @@ def test_indoor_fan_runtime_from_real_frame():
     body = bytes.fromhex("c1 21 01 45 00 55 ea 1b 4b 24 00 00 00 0b 7b 07 00 b7 88 00 00".replace(" ", ""))
     decoded = decode_frame_fields(body, "rsp_0xc1_group5", glossary)
     val = decoded.get("indoor_fan_runtime", {}).get("value")
-    check("indoor_fan_runtime = 7146 (was 234 with low-byte-only decode)", val == 7146, f"got {val}")
+    check("indoor_fan_runtime = 3573.0 h (7146 × 0.5 h)", val == 3573.0, f"got {val}")
 
 
 def test_compressor_cumul_hours_from_real_frame():

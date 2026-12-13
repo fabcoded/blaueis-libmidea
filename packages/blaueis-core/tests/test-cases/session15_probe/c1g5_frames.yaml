@@ -16,8 +16,8 @@ frames:
     timestamp: "2026-04-10T18:21:56Z"
     body_hex: "c1 21 01 45 00 55 ea 1b 4b 24 00 00 00 0b 7b 07 00 b7 88 00 00"
     ground_truth:
-      # Multi-byte LE16 fields (now decoded via uint16_le encoding):
-      indoor_fan_runtime: 7146       # body[6..7] = 0xEA 0x1B → 0x1BEA = 7146 min (~119 h)
+      # Multi-byte LE16 fields:
+      indoor_fan_runtime: 3573.0     # body[6..7] = 0xEA 0x1B → 0x1BEA = 7146 × 0.5 h = 3573.0 h
       defrost_status: 0              # body[10] = 0x00 (no defrost)
       compressor_cumul_hours: 1915   # body[14..15] = 0x7B 0x07 → 0x077B = 1915 h
       # Existing fields for non-regression:
